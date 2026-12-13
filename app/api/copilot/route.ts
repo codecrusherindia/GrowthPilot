@@ -16,7 +16,8 @@ function deterministicAnswer(question: string, context: string) {
   if (query.includes('write a concise') || query.includes('follow-up message')) {
     const person = mentionedLead?.name ?? 'there'
     const business = mentionedLead?.company ?? 'your team'
-    return `Hi ${person},\n\nI enjoyed learning more about ${business} and what you’re working toward. Based on what we discussed, I’d be glad to share a few practical ideas tailored to your goals. Would you be open to a short conversation this week?\n\nBest,\nAlex\n\nPlease personalize this draft before sending.`
+    const subject = query.includes('email') ? 'Subject: Following up on our conversation\n\n' : ''
+    return `${subject}Hi ${person},\n\nI enjoyed learning more about ${business} and what you’re working toward. Based on what we discussed, I’d be glad to share a few practical ideas tailored to your goals. Would you be open to a short conversation this week?\n\nBest,\nAlex\n\nPlease personalize this draft before sending.`
   }
   if (query.includes('create a concise campaign strategy')) {
     const campaignName = question.match(/“([^”]+)”/)?.[1] ?? 'your campaign'
@@ -26,7 +27,7 @@ function deterministicAnswer(question: string, context: string) {
     const topic = question.match(/about “([^”]+)”/)?.[1] ?? 'the idea you shared'
     return `A clear message starts with listening.\n\nWhen it comes to ${topic}, small, thoughtful choices can make a meaningful difference. Start with what your audience actually needs, share one useful insight, and make the next step easy.\n\nWhat is one change you’re making this week?\n\nDraft for review — personalize before publishing.`
   }
-  if (query.includes('lead') || query.includes('score') || query.includes('follow')) {
+  if (query.includes('lead') || query.includes('score') || query.includes('follow') || query.includes('opportunit')) {
     return topLead
       ? `Based on the BrightWave workspace records, ${topLead.name} at ${topLead.company} is the strongest next opportunity with a ${topLead.score}/100 lead score. There are ${leads.length} leads in the workspace and $${pipeline.toLocaleString()} in open pipeline. A useful next step is to review the current draft follow-up and personalize it before sending.`
       : `There are currently ${leads.length} leads in the workspace. Add or import a lead to unlock opportunity recommendations.`
