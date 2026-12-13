@@ -6,7 +6,7 @@ import { seedWorkspace, type WorkspaceState } from '@/lib/growthpilot-data'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
-const WORKSPACE_ID = 'brightwave-demo'
+const WORKSPACE_ID = 'monsoon-growth-india-demo'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)

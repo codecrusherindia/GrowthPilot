@@ -7,7 +7,7 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'GrowthPilot — BrightWave Digital Workspace',
+  title: 'GrowthPilot — Monsoon Growth Studio',
   description: 'A practical growth workspace for lead management, thoughtful follow-ups, campaign planning, and clear analytics.',
   applicationName: 'GrowthPilot',
   generator: 'v0.app',

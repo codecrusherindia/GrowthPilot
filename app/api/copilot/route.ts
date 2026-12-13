@@ -17,7 +17,7 @@ function deterministicAnswer(question: string, context: string) {
     const person = mentionedLead?.name ?? 'there'
     const business = mentionedLead?.company ?? 'your team'
     const subject = query.includes('email') ? 'Subject: Following up on our conversation\n\n' : ''
-    return `${subject}Hi ${person},\n\nI enjoyed learning more about ${business} and what you’re working toward. Based on what we discussed, I’d be glad to share a few practical ideas tailored to your goals. Would you be open to a short conversation this week?\n\nBest,\nAlex\n\nPlease personalize this draft before sending.`
+    return `${subject}Hi ${person},\n\nI enjoyed learning more about ${business} and what you’re working toward. Based on what we discussed, I’d be glad to share a few practical ideas tailored to your goals. Would you be open to a short conversation this week?\n\nBest,\nAarushi\n\nPlease personalize this draft before sending.`
   }
   if (query.includes('create a concise campaign strategy')) {
     const campaignName = question.match(/“([^”]+)”/)?.[1] ?? 'your campaign'
@@ -29,7 +29,7 @@ function deterministicAnswer(question: string, context: string) {
   }
   if (query.includes('lead') || query.includes('score') || query.includes('follow') || query.includes('opportunit')) {
     return topLead
-      ? `Based on the BrightWave workspace records, ${topLead.name} at ${topLead.company} is the strongest next opportunity with a ${topLead.score}/100 lead score. There are ${leads.length} leads in the workspace and $${pipeline.toLocaleString()} in open pipeline. A useful next step is to review the current draft follow-up and personalize it before sending.`
+      ? `Based on the Monsoon Growth workspace records, ${topLead.name} at ${topLead.company} is the strongest next opportunity with a ${topLead.score}/100 lead score. There are ${leads.length} leads in the workspace and ${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(pipeline)} in open pipeline. A useful next step is to review the current draft follow-up and personalize it before sending.`
       : `There are currently ${leads.length} leads in the workspace. Add or import a lead to unlock opportunity recommendations.`
   }
   if (query.includes('campaign') || query.includes('conversion')) {
@@ -38,7 +38,7 @@ function deterministicAnswer(question: string, context: string) {
       ? `${bestCampaign.name} currently has the most recorded conversions (${bestCampaign.conversions ?? 0}) from ${bestCampaign.reach ?? 0} reach in the demo data. There are ${campaigns.length} campaigns total. Treat these as seeded examples, not live campaign results; a sensible next step is to compare its audience and channel against your active campaign.`
       : `There are no campaigns yet. Create a campaign brief to start tracking goals and results.`
   }
-  return `Your workspace has ${leads.length} leads, ${campaigns.length} campaigns, and ${won.length} won opportunities in the seeded BrightWave demo data. The open lead pipeline totals $${pipeline.toLocaleString()}. These are sample records for product exploration, not verified business results. Ask me about a lead, follow-up, pipeline, or campaign for a more focused recommendation.`
+  return `Your workspace has ${leads.length} leads, ${campaigns.length} campaigns, and ${won.length} won opportunities in the seeded Monsoon Growth demo data. The open lead pipeline totals ${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(pipeline)}. These are sample records for product exploration, not verified business results. Ask me about a lead, follow-up, pipeline, or campaign for a more focused recommendation.`
 }
 
 export async function POST(request: Request) {
